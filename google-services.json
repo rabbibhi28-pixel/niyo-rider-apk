@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "76616082132",
+    "project_id": "niyo-express-f6129",
+    "storage_bucket": "niyo-express-f6129.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76616082132:android:5e4b8ff08cb78139c0d141",
+        "android_client_info": {
+          "package_name": "com.niyo.express"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "76616082132-d6hmbid343tmpm487u50nqbogabj97ig.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTBqOkbKrAq3WZ1S_-qxLXFlnWgy4CeXc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "76616082132-d6hmbid343tmpm487u50nqbogabj97ig.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
