@@ -1,3 +1,4 @@
+
 name: Build APK
 on:
   push:
@@ -10,6 +11,11 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.22.0'
+      - run: cp lib/main.dart /tmp/main.dart
+      - run: cp pubspec.yaml /tmp/pubspec.yaml
+      - run: flutter create . --project-name niyo_rider --org com.niyo.rider
+      - run: cp /tmp/main.dart lib/main.dart
+      - run: cp /tmp/pubspec.yaml pubspec.yaml
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
