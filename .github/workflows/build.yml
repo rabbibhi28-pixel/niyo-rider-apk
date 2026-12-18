@@ -3,21 +3,39 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.22.0'
-      - run: cp lib/main.dart /tmp/main.dart
-      - run: cp pubspec.yaml /tmp/pubspec.yaml
-      - run: flutter create . --project-name niyo_rider --org com.niyo.rider
-      - run: cp /tmp/main.dart lib/main.dart
-      - run: cp /tmp/pubspec.yaml pubspec.yaml
+          channel: stable
+
+      - name: Create Android project
+        run: |
+          cp lib/main.dart /tmp/main.dart
+          cp pubspec.yaml /tmp/pubspec.yaml
+          flutter create . --platforms=android --project-name niyo_rider --org com.niyo.rider
+          cp /tmp/main.dart lib/main.dart
+          cp /tmp/pubspec.yaml pubspec.yaml
+
+      - name: Add internet permission
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' $M || sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' $M
+
       - run: flutter pub get
       - run: flutter build apk --release
+
       - uses: actions/upload-artifact@v4
         with:
           name: rider-apk
