@@ -4,8 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: 'NEXT_PUBLIC_SUPABASE_URL=https://wcnenndwvglgsykwelvd.supabase.co',
-    anonKey: 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_T3jzSrLIM_8uTHY3KWDhNw_TR7M8Bvt',
+  url:https://wcnenndwvglgsykwelvd.supabase.co
+      anonKey:NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_T3jzSrLIM_8uTHY3KWDhNw_TR7M8Bvt
+
   );
   runApp(NiyoRiderApp());
 }
